@@ -27,22 +27,26 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16p
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
 .mark{font-family:var(--display);font-weight:800;letter-spacing:.24em;font-size:14px}
 .top small{font-family:var(--mono);color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:48px 0 64px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:1fr;gap:32px;padding-top:32px}}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"intro form" "det form";column-gap:56px;row-gap:32px;padding:56px 0 72px;align-items:start}
+.intro{grid-area:intro}.det{grid-area:det}.fcol{grid-area:form;position:sticky;top:24px}
+@media (max-width:860px){.grid{grid-template-columns:1fr;grid-template-areas:"intro" "form" "det";row-gap:28px;padding:28px 0 48px}.fcol{position:static}}
 .k{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(42px,6.2vw,76px);margin:12px 0 16px}
+h1{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.98;font-size:clamp(40px,6vw,72px);margin:12px 0 18px}
 h1 .hi,h2 .hi{color:var(--accent)}
-.lead{color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 28px}
-.itens{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.itens li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
-.itens b{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:30px;line-height:1;color:var(--accent);text-transform:uppercase}
-.itens span{color:var(--muted);font-size:15px}
-.gar{margin-top:24px;border:1.5px solid var(--accent-d);border-radius:10px;padding:16px 18px;font-size:15px}
+.lead{color:var(--muted);font-size:18px;line-height:1.55;max-width:52ch;margin:0}
+.itens{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;list-style:none}
+.itens li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.itens b{font-family:var(--display);font-stretch:70%;font-weight:900;font-size:26px;line-height:1.05;color:var(--accent);text-transform:uppercase}
+.itens span{color:var(--muted);font-size:14.5px;line-height:1.5}
+@media (max-width:420px){.itens{grid-template-columns:1fr}}
+.gar{margin:16px 0 0;line-height:1.55;border:1.5px solid var(--accent-d);border-radius:10px;padding:16px 18px;font-size:15px}
 .gar b{color:var(--accent)}
-form,.ok{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px}
+form,.ok{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:520px){form,.ok{padding:22px 18px}}
 h2{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(30px,4vw,44px);margin:6px 0 4px}
 form p,.ok p{color:var(--muted);margin:0}
-.fl{display:flex;flex-direction:column;gap:6px}
+.fl{display:flex;flex-direction:column;gap:8px}
+.k{line-height:1.5}
 .fl label,.op legend{font-size:13px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .fl input,.fl select{width:100%;background:var(--bg);border:1px solid #3a3a3a;border-radius:8px;color:var(--ink);font:inherit;font-size:16px;padding:13px 14px}
 .fl select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
@@ -51,12 +55,14 @@ form p,.ok p{color:var(--muted);margin:0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:520px){.row2{grid-template-columns:1fr}}
 .op{border:0;margin:0;padding:0;display:grid;gap:10px}
-.op label.c{display:flex;gap:12px;align-items:flex-start;border:1px solid #3a3a3a;border-radius:8px;padding:14px;cursor:pointer;font-size:15px}
+.op legend{margin-bottom:10px}
+.op label.c{display:flex;gap:12px;align-items:flex-start;border:1px solid #3a3a3a;border-radius:8px;padding:14px;cursor:pointer;font-size:15px;line-height:1.4}
+.op small{margin-top:4px}
 .op label.c:has(input:checked){border-color:var(--accent);background:#0d1a0f}
 .op input{accent-color:var(--accent);margin-top:4px}
 .op small{display:block;color:var(--muted);font-size:13px}
 .hp{position:absolute;left:-9999px}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-stretch:85%;font-weight:800;font-size:20px;text-transform:uppercase;padding:18px 24px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:#04140a;text-align:center;line-height:1.2}
+.btn{min-height:56px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-stretch:85%;font-weight:800;font-size:20px;text-transform:uppercase;padding:18px 24px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:#04140a;text-align:center;line-height:1.2}
 .btn:hover{background:var(--accent-d)}
 .priv{color:var(--dim);font-size:12.5px;text-align:center}
 .wa-num{font-size:14px}
@@ -67,20 +73,23 @@ form p,.ok p{color:var(--muted);margin:0}
 <div class="wrap">
   <header class="top"><span class="mark">GALT GROWTH</span><small>Live Radar de Vendas</small></header>
   <main class="grid">
-    <section>
+    <section class="intro">
       <span class="k">Você viu a live. Próximo passo:</span>
       <h1>Iniciar o seu <span class="hi">Sprint Estratégico</span></h1>
-      <p class="lead">Preencha ao lado. A Amanda, do nosso time, te chama no WhatsApp e agenda uma conversa direto com o Matheus para fechar e iniciar o seu sprint, ou tirar as dúvidas que ficaram.</p>
+      <p class="lead">Preencha o formulário. A Amanda, do nosso time, te chama no WhatsApp e agenda uma conversa direto com o Matheus para fechar e iniciar o seu sprint, ou tirar as dúvidas que ficaram.</p>
+    </section>
+
+    <section class="det">
       <ul class="itens">
         <li><b>3 meses</b><span>Curto prazo. Depois você opera sozinho ou segue com a Galt, você escolhe.</span></li>
         <li><b>4 consultorias</b><span>Planejamento, validação de scripts e cadências, e 2 revisões de resultado.</span></li>
-        <li><b>Montado</b><span>Decisores e empresas mapeados, perfil do LinkedIn ajustado, ferramenta configurada e abordagem rodando.</span></li>
-        <li><b>2 h/semana</b><span>É o tempo seu que o processo pede para conduzir as conversas.</span></li>
+        <li><b>Tudo montado</b><span>Decisores e empresas mapeados, perfil do LinkedIn ajustado, ferramenta configurada e abordagem rodando.</span></li>
+        <li><b>2 h por semana</b><span>É o tempo seu que o processo pede para conduzir as conversas.</span></li>
       </ul>
       <p class="gar"><b>Garantia:</b> se ninguém responder às abordagens feitas durante o sprint, devolvemos todo o valor.</p>
     </section>
 
-    <section>
+    <section class="fcol">
       <form id="fm" novalidate>
         <div>
           <span class="k">Agendar com o Matheus</span>
@@ -106,9 +115,8 @@ form p,.ok p{color:var(--muted);margin:0}
           <div class="fl"><label for="f-fat">Faturamento mensal</label>
             <select id="f-fat" required>
               <option value="">Escolha</option>
-              <option>Até R$ 30 mil</option><option>R$ 30 a 60 mil</option><option>R$ 60 a 99 mil</option>
-              <option>R$ 100 a 200 mil</option><option>R$ 200 a 300 mil</option><option>R$ 300 a 600 mil</option>
-              <option>R$ 600 mil a 1 milhão</option><option>Acima de R$ 1 milhão</option>
+              <option>Até R$ 99 mil</option><option>R$ 99 a 199 mil</option><option>R$ 199 a 299 mil</option>
+              <option>R$ 300 a 500 mil</option><option>R$ 500 mil a 1 milhão</option><option>Acima de R$ 1 milhão</option>
             </select>
           </div>
         </div>
