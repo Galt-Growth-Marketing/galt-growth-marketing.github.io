@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sprint Estratégico · Galt Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Página de quem acabou de ver a Live Radar de Vendas: já tomou o pitch, então é só dado + conversa com o Matheus.
+   Mesma linguagem da LP do Sprint (sprint-demanda-radar-capex). */
+:root{
+  --bg:#050505;--panel:#111111;--line:#2a2a2a;--grid:rgba(255,255,255,.045);
+  --ink:#ffffff;--muted:#a6a6a6;--dim:#6b6b6b;--accent:#6ee87a;--accent-d:#3fbf52;--hot:#ff5b4a;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.mark{font-family:var(--display);font-weight:800;letter-spacing:.24em;font-size:14px}
+.top small{font-family:var(--mono);color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:48px 0 64px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr;gap:32px;padding-top:32px}}
+.k{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(42px,6.2vw,76px);margin:12px 0 16px}
+h1 .hi,h2 .hi{color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 28px}
+.itens{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.itens li{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.itens b{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:30px;line-height:1;color:var(--accent);text-transform:uppercase}
+.itens span{color:var(--muted);font-size:15px}
+.gar{margin-top:24px;border:1.5px solid var(--accent-d);border-radius:10px;padding:16px 18px;font-size:15px}
+.gar b{color:var(--accent)}
+form,.ok{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(30px,4vw,44px);margin:6px 0 4px}
+form p,.ok p{color:var(--muted);margin:0}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl label,.op legend{font-size:13px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fl input,.fl select{width:100%;background:var(--bg);border:1px solid #3a3a3a;border-radius:8px;color:var(--ink);font:inherit;font-size:16px;padding:13px 14px}
+.fl select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.fl input:focus,.fl select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.fl input:user-invalid,.fl select:user-invalid{border-color:var(--hot)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+.op{border:0;margin:0;padding:0;display:grid;gap:10px}
+.op label.c{display:flex;gap:12px;align-items:flex-start;border:1px solid #3a3a3a;border-radius:8px;padding:14px;cursor:pointer;font-size:15px}
+.op label.c:has(input:checked){border-color:var(--accent);background:#0d1a0f}
+.op input{accent-color:var(--accent);margin-top:4px}
+.op small{display:block;color:var(--muted);font-size:13px}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-stretch:85%;font-weight:800;font-size:20px;text-transform:uppercase;padding:18px 24px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:#04140a;text-align:center;line-height:1.2}
+.btn:hover{background:var(--accent-d)}
+.priv{color:var(--dim);font-size:12.5px;text-align:center}
+.wa-num{font-size:14px}
+.foot{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--dim);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="mark">GALT GROWTH</span><small>Live Radar de Vendas</small></header>
+  <main class="grid">
+    <section>
+      <span class="k">Você viu a live. Próximo passo:</span>
+      <h1>Iniciar o seu <span class="hi">Sprint Estratégico</span></h1>
+      <p class="lead">Preencha ao lado. A Amanda, do nosso time, te chama no WhatsApp e agenda uma conversa direto com o Matheus para fechar e iniciar o seu sprint, ou tirar as dúvidas que ficaram.</p>
+      <ul class="itens">
+        <li><b>3 meses</b><span>Curto prazo. Depois você opera sozinho ou segue com a Galt, você escolhe.</span></li>
+        <li><b>4 consultorias</b><span>Planejamento, validação de scripts e cadências, e 2 revisões de resultado.</span></li>
+        <li><b>Montado</b><span>Decisores e empresas mapeados, perfil do LinkedIn ajustado, ferramenta configurada e abordagem rodando.</span></li>
+        <li><b>2 h/semana</b><span>É o tempo seu que o processo pede para conduzir as conversas.</span></li>
+      </ul>
+      <p class="gar"><b>Garantia:</b> se ninguém responder às abordagens feitas durante o sprint, devolvemos todo o valor.</p>
+    </section>
+
+    <section>
+      <form id="fm" novalidate>
+        <div>
+          <span class="k">Agendar com o Matheus</span>
+          <h2>Quero o <span class="hi">Sprint</span></h2>
+          <p>Leva 30 segundos.</p>
+        </div>
+        <div class="fl"><label for="f-nome">Nome</label><input id="f-nome" autocomplete="name" required></div>
+        <div class="fl"><label for="f-emp">Empresa</label><input id="f-emp" autocomplete="organization" required></div>
+        <div class="row2">
+          <div class="fl"><label for="f-tel">WhatsApp</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required pattern="\(\d{2}\) \d{4,5}-\d{4}"></div>
+          <div class="fl"><label for="f-email">E-mail</label><input id="f-email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row2">
+          <div class="fl"><label for="f-seg">Segmento</label>
+            <select id="f-seg" required>
+              <option value="">Escolha</option>
+              <option>Instalação elétrica</option><option>Montagem industrial</option><option>Climatização e HVAC</option>
+              <option>Telhados e coberturas</option><option>Estruturas metálicas</option><option>Projetos complementares</option>
+              <option>Construção civil</option><option>Manutenção industrial</option><option>Fornecedor da indústria</option>
+              <option>Outro serviço de engenharia</option>
+            </select>
+          </div>
+          <div class="fl"><label for="f-fat">Faturamento mensal</label>
+            <select id="f-fat" required>
+              <option value="">Escolha</option>
+              <option>Até R$ 30 mil</option><option>R$ 30 a 60 mil</option><option>R$ 60 a 99 mil</option>
+              <option>R$ 100 a 200 mil</option><option>R$ 200 a 300 mil</option><option>R$ 300 a 600 mil</option>
+              <option>R$ 600 mil a 1 milhão</option><option>Acima de R$ 1 milhão</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="op">
+          <legend>A conversa é para</legend>
+          <label class="c"><input type="radio" name="motivo" value="Fechar e iniciar o Sprint" required checked><span>Fechar e iniciar o Sprint<small>Definir a data de início e acertar o pagamento.</small></span></label>
+          <label class="c"><input type="radio" name="motivo" value="Tirar dúvidas antes de fechar"><span>Tirar dúvidas antes de fechar<small>Ver se o Sprint encaixa na minha empresa.</small></span></label>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn">Agendar minha conversa</button>
+        <small class="priv">Seus dados são usados só para preparar a conversa.</small>
+      </form>
+      <div class="ok" id="ok" hidden>
+        <span class="k">Recebido</span>
+        <h2>A Amanda já vai te chamar</h2>
+        <p>Ela te manda os horários livres do Matheus no WhatsApp. Se quiser adiantar, mande seus dados por aqui:</p>
+        <a class="btn" id="wa" href="https://wa.me/554192869072" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+        <p class="wa-num">Se não abrir, chame no <b>+55 41 9286-9072</b></p>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">Galt Growth Marketing · Aceleradora de vendas para engenharia e indústria · Curitiba, PR</footer>
+</div>
+<script>
+const WHATSAPP = '554192869072';
+const fm = document.getElementById('fm'), ok = document.getElementById('ok');
+const v = id => document.getElementById(id).value.trim();
+document.getElementById('f-tel').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length <= 2 ? d : d.length <= 6 ? `(${d.slice(0, 2)}) ${d.slice(2)}` :
+    d.length <= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+});
+fm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!fm.checkValidity()) { fm.reportValidity(); return; }
+  if (v('f-site')) return;
+  const motivo = fm.querySelector('input[name=motivo]:checked').value;
+  const utm = Object.fromEntries(new URLSearchParams(location.search));
+  utm.utm_source = utm.utm_source || 'live';
+  utm.utm_campaign = utm.utm_campaign || 'live-radar-vendas';
+  // Amanda (SDR de IA, VPS): origem sprint_live = já viu o pitch, a conversa é direto com o Matheus.
+  try {
+    fetch('https://amanda.179-197-80-117.sslip.io/lead', {
+      method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({nome: v('f-nome'), empresa: v('f-emp'), telefone: v('f-tel'), email: v('f-email'),
+        segmento: v('f-seg'), faturamento: v('f-fat'), motivo, origem: 'sprint_live', utm})
+    }).catch(() => {});
+  } catch (err) {}
+  const msg = [
+    'Olá, Amanda! Vi a live e quero o Sprint Estratégico.', '',
+    `Nome: ${v('f-nome')}`, `Empresa: ${v('f-emp')}`, `WhatsApp: ${v('f-tel')}`, `E-mail: ${v('f-email')}`,
+    `Segmento: ${v('f-seg')}`, `Faturamento mensal: ${v('f-fat')}`, `Quero: ${motivo}`, '',
+    'Origem: Live Radar de Vendas'
+  ].join('\n');
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('wa').href = url;
+  fm.hidden = true; ok.hidden = false;
+});
+</script>
+</body>
+</html>
